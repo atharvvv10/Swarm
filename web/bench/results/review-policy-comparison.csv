@@ -1,0 +1,13 @@
+workload,scheduler,tileSize,maxIter,source,filter,samples,samplesPerTask,workers,faultCloseWorkers,reps,warmups,jobId,tasks,wallClockMsMedian,wallClockMsMin,wallClockMsMax,wallClockMsCV,computeMsTotalMedian,queueMsTotalMedian,resultMsTotalMedian,verificationMs,bytesTotal,unitsVerified,activeWorkers,recoveries,throughputUnit,throughputPerSecond,speedup
+mandelbrot,pull,64,128,,,,,1,0,5,1,317aeb2057d2805f,16,93.03,87.32,107.46,0.0882,81.60,734.13,131.07,0.000,262144,384,1,0,pixels,704431,1
+mandelbrot,pull,64,128,,,,,2,0,5,1,0c97433db255c42b,16,74.52,68.74,83.57,0.0914,127.20,435.81,187.19,0.537,262144,384,2,0,pixels,879442,1.248
+mandelbrot,pull,64,128,,,,,4,0,5,1,946aff25f2c62a8e,16,74.44,61.36,134.22,0.3863,175.20,242.16,146.78,0.000,262144,384,4,0,pixels,880375,1.25
+mandelbrot,static,64,128,,,,,1,0,5,1,ca620c8bd50120b4,16,72.90,64.88,80.69,0.0833,59.20,571.79,105.18,0.673,262144,384,1,0,pixels,898936,1
+mandelbrot,static,64,128,,,,,2,0,5,1,d5b3f9f88e00bd6c,16,71.05,58.39,93.33,0.2014,115.40,445.25,162.72,0.000,262144,384,2,0,pixels,922406,1.026
+mandelbrot,static,64,128,,,,,4,0,5,1,89045689abacd3b1,16,80.94,68.92,105.40,0.1885,173.80,291.91,189.80,1.537,262144,384,4,0,pixels,809676,0.901
+mandelbrot,roundrobin,64,128,,,,,1,0,5,1,ac59561ad69bf061,16,87.44,72.54,104.70,0.1378,62.20,645.39,107.90,0.000,262144,384,1,0,pixels,749471,1
+mandelbrot,roundrobin,64,128,,,,,2,0,5,1,16ca15eda3e59c06,16,68.78,59.11,81.29,0.1153,115.70,436.30,176.61,0.000,262144,384,2,0,pixels,952821,1.271
+mandelbrot,roundrobin,64,128,,,,,4,0,5,1,8da134bbbf6c9373,16,74.57,64.36,105.06,0.2286,214.70,260.26,277.71,0.000,262144,384,4,0,pixels,878817,1.173
+mandelbrot,adaptive,64,128,,,,,1,0,5,1,e72fc3a51deb7481,16,74.16,65.44,84.94,0.0955,59.60,544.34,101.72,0.000,262144,384,1,0,pixels,883699,1
+mandelbrot,adaptive,64,128,,,,,2,0,5,1,1ffaacc1b6940f2d,16,77.43,57.67,81.61,0.1284,123.10,485.81,146.53,1.204,262144,384,2,0,pixels,846347,0.958
+mandelbrot,adaptive,64,128,,,,,4,0,5,1,af75b0b543a79da5,16,94.75,90.09,115.19,0.1059,224.10,349.64,272.76,0.000,262144,384,4,0,pixels,691666,0.783

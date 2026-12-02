@@ -1,0 +1,74 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22.12.0'
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Install frontend dependencies
+        working-directory: web
+        run: npm ci
+
+      - name: Go fmt check
+        shell: pwsh
+        run: |
+          $files = gofmt -l .
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ($files) { $files; throw "gofmt found unformatted files" }
+
+      - name: Go vet
+        run: go vet ./...
+
+      - name: Go test
+        run: go test ./... -count=1
+
+      - name: Go test -race
+        shell: pwsh
+        run: |
+          $env:CGO_ENABLED = '1'
+          $gcc = Get-Command gcc -ErrorAction SilentlyContinue
+          if (-not $gcc) { $gcc = Get-Command x86_64-w64-mingw32-gcc -ErrorAction SilentlyContinue }
+          if (-not $gcc) { throw 'gcc required for -race' }
+          $env:CC = $gcc.Source
+          go test -race ./...
+
+      - name: Frontend build
+        working-directory: web
+        run: npm run build
+
+      - name: Frontend unit tests
+        working-directory: web
+        run: npm test -- --run
+
+      - name: Install Playwright browsers
+        working-directory: web
+        run: npx playwright install --with-deps
+
+      - name: Build coordinator binary
+        run: go build -o swarm.exe ./cmd/swarm
+
+      - name: Playwright e2e
+        working-directory: web
+        run: npm run test:e2e
+
+      - name: Operator-auth Playwright e2e
+        working-directory: web
+        run: npm run test:e2e:auth

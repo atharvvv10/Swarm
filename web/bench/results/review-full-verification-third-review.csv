@@ -1,0 +1,9 @@
+workload,scheduler,tileSize,maxIter,source,filter,samples,samplesPerTask,workers,verificationMode,faultCloseWorkers,reps,warmups,jobId,tasks,wallClockMsMedian,wallClockMsMin,wallClockMsMax,wallClockMsCV,computeMsTotalMedian,queueMsTotalMedian,resultMsTotalMedian,verificationMs,bytesTotal,unitsVerified,activeWorkers,recoveries,throughputUnit,throughputPerSecond,speedup
+mandelbrot,pull,32,32,,,,,1,full,0,1,0,9e7041891c34a83f,4,10.59,10.59,10.59,0.0000,6.50,10.50,12.88,0.670,16384,4096,1,0,pixels,386670,1
+mandelbrot,pull,32,32,,,,,2,full,0,1,0,6a3703300a6acd39,4,7.01,7.01,7.01,0.0000,10.80,0.00,19.69,1.050,16384,4096,2,0,pixels,584391,1.511
+mandelbrot,static,32,32,,,,,1,full,0,1,0,30a121ab26cd9bf9,4,14.77,14.77,14.77,0.0000,8.40,12.14,15.79,0.527,16384,4096,1,0,pixels,277356,1
+mandelbrot,static,32,32,,,,,2,full,0,1,0,d1da2010a53ac2ca,4,7.73,7.73,7.73,0.0000,11.60,0.00,22.50,0.554,16384,4096,2,0,pixels,529610,1.909
+mandelbrot,roundrobin,32,32,,,,,1,full,0,1,0,598357576dacd6c3,4,10.37,10.37,10.37,0.0000,7.30,9.91,13.54,0.000,16384,4096,1,0,pixels,395062,1
+mandelbrot,roundrobin,32,32,,,,,2,full,0,1,0,1255c5340ee0e92a,4,9.73,9.73,9.73,0.0000,11.10,0.00,19.74,0.000,16384,4096,2,0,pixels,420923,1.065
+mandelbrot,adaptive,32,32,,,,,1,full,0,1,0,4a0a4e1760bc24e1,4,9.82,9.82,9.82,0.0000,6.30,11.08,12.10,0.527,16384,4096,1,0,pixels,417278,1
+mandelbrot,adaptive,32,32,,,,,2,full,0,1,0,a3ee63de4065e0de,4,7.57,7.57,7.57,0.0000,10.50,0.00,20.57,0.550,16384,4096,2,0,pixels,540797,1.296

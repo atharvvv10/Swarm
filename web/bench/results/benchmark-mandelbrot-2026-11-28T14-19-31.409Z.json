@@ -1,0 +1,87 @@
+{
+  "generatedAt": "2026-11-28T14:19:31.409Z",
+  "baseURL": "http://127.0.0.1:8080",
+  "workload": "mandelbrot",
+  "width": 128,
+  "height": 128,
+  "workerCounts": [
+    1,
+    2
+  ],
+  "variants": [
+    {
+      "scheduler": "roundrobin",
+      "tileSize": 64,
+      "maxIter": 128,
+      "tasks": 4,
+      "config": {
+        "width": 128,
+        "height": 128,
+        "maxIter": 128,
+        "zoom": 1,
+        "centerX": -0.5,
+        "centerY": 0,
+        "tileSize": 64,
+        "palette": "viridis"
+      }
+    }
+  ],
+  "rows": [
+    {
+      "workload": "mandelbrot",
+      "scheduler": "roundrobin",
+      "tileSize": 64,
+      "maxIter": 128,
+      "source": "",
+      "filter": "",
+      "samples": "",
+      "samplesPerTask": "",
+      "workers": 1,
+      "jobId": "4b6e43395c7b52b3",
+      "tasks": 4,
+      "wallClockMs": 19.163,
+      "computeMsTotal": 14.599999999627471,
+      "queueMsTotal": 23.857,
+      "resultMsTotal": 29.33,
+      "verificationMs": 0.544,
+      "bytesTotal": 65536,
+      "unitsVerified": 96,
+      "mismatches": 0,
+      "retries": 0,
+      "recoveries": 0,
+      "activeWorkers": 1,
+      "throughputUnit": "pixels",
+      "throughputUnits": 16384,
+      "throughputPerSecond": 854981,
+      "speedup": 1
+    },
+    {
+      "workload": "mandelbrot",
+      "scheduler": "roundrobin",
+      "tileSize": 64,
+      "maxIter": 128,
+      "source": "",
+      "filter": "",
+      "samples": "",
+      "samplesPerTask": "",
+      "workers": 2,
+      "jobId": "862323955422891b",
+      "tasks": 4,
+      "wallClockMs": 17.889,
+      "computeMsTotal": 34.30000000447035,
+      "queueMsTotal": 0,
+      "resultMsTotal": 53.046,
+      "verificationMs": 0,
+      "bytesTotal": 65536,
+      "unitsVerified": 96,
+      "mismatches": 0,
+      "retries": 0,
+      "recoveries": 0,
+      "activeWorkers": 2,
+      "throughputUnit": "pixels",
+      "throughputUnits": 16384,
+      "throughputPerSecond": 915870,
+      "speedup": 1.071
+    }
+  ]
+}

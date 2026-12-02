@@ -1,0 +1,5 @@
+workload,scheduler,tileSize,maxIter,source,filter,samples,samplesPerTask,workers,verificationMode,faultCloseWorkers,reps,warmups,jobId,tasks,wallClockMsMedian,wallClockMsMin,wallClockMsMax,wallClockMsCV,computeMsTotalMedian,queueMsTotalMedian,resultMsTotalMedian,verificationMs,bytesTotal,unitsVerified,activeWorkers,recoveries,throughputUnit,throughputPerSecond,speedup
+mandelbrot,pull,128,10000,,,,,2,sampled,1,1,0,5bfde77dbb6f93f8,16,760.06,760.06,760.06,0.0000,1231.10,4280.20,1318.68,1.620,1048576,384,1,2,pixels,344900,1
+mandelbrot,static,128,10000,,,,,2,sampled,1,1,0,3615013cd110a0de,16,699.00,699.00,699.00,0.0000,1232.20,4673.43,1334.79,3.236,1048576,384,1,2,pixels,375029,1
+mandelbrot,roundrobin,128,10000,,,,,2,sampled,1,1,0,1ad90b792314935b,16,743.83,743.83,743.83,0.0000,1241.00,5993.41,1332.62,1.061,1048576,384,1,2,pixels,352423,1
+mandelbrot,adaptive,128,10000,,,,,2,sampled,1,1,0,ee5866be1452c5a6,16,742.65,742.65,742.65,0.0000,1195.20,3969.83,1290.25,2.695,1048576,384,1,2,pixels,352985,1

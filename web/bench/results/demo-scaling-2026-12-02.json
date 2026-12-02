@@ -1,0 +1,237 @@
+{
+  "generatedAt": "2026-12-02T08:38:03.539Z",
+  "scenario": "one computer with one or two Chromium browser contexts",
+  "scheduler": "roundrobin",
+  "verification": "sampled",
+  "mode": "distributed",
+  "warmups": 1,
+  "reps": 5,
+  "sizes": [
+    {
+      "name": "Small",
+      "config": {
+        "width": 256,
+        "height": 256,
+        "tileSize": 64,
+        "maxIter": 128,
+        "zoom": 1,
+        "centerX": -0.6,
+        "centerY": 0,
+        "palette": "magma"
+      }
+    },
+    {
+      "name": "Large",
+      "config": {
+        "width": 1024,
+        "height": 768,
+        "tileSize": 128,
+        "maxIter": 2500,
+        "zoom": 1,
+        "centerX": -0.6,
+        "centerY": 0,
+        "palette": "magma"
+      }
+    }
+  ],
+  "rows": [
+    {
+      "size": "Small",
+      "workers": 1,
+      "runs": [
+        {
+          "jobId": "04fc714cef05902e",
+          "wallMs": 504.638,
+          "mismatches": 0,
+          "contributions": [
+            16
+          ]
+        },
+        {
+          "jobId": "25b712a989c9406c",
+          "wallMs": 697.167,
+          "mismatches": 0,
+          "contributions": [
+            16
+          ]
+        },
+        {
+          "jobId": "706f278dc6b9340b",
+          "wallMs": 769.582,
+          "mismatches": 0,
+          "contributions": [
+            16
+          ]
+        },
+        {
+          "jobId": "55eb4cfac99fb42c",
+          "wallMs": 711.789,
+          "mismatches": 0,
+          "contributions": [
+            16
+          ]
+        },
+        {
+          "jobId": "8dea00fb1d862f33",
+          "wallMs": 736.383,
+          "mismatches": 0,
+          "contributions": [
+            16
+          ]
+        }
+      ],
+      "medianMs": 711.789
+    },
+    {
+      "size": "Large",
+      "workers": 1,
+      "runs": [
+        {
+          "jobId": "d7f87f7e60adec0c",
+          "wallMs": 3915.796,
+          "mismatches": 0,
+          "contributions": [
+            48
+          ]
+        },
+        {
+          "jobId": "c4e43b9d38ca2e41",
+          "wallMs": 3939.773,
+          "mismatches": 0,
+          "contributions": [
+            48
+          ]
+        },
+        {
+          "jobId": "12510c61acdd2d4e",
+          "wallMs": 3961.638,
+          "mismatches": 0,
+          "contributions": [
+            48
+          ]
+        },
+        {
+          "jobId": "f29d566b631712b3",
+          "wallMs": 3847.047,
+          "mismatches": 0,
+          "contributions": [
+            48
+          ]
+        },
+        {
+          "jobId": "3fd9e0b5ef3cb8e3",
+          "wallMs": 3833.185,
+          "mismatches": 0,
+          "contributions": [
+            48
+          ]
+        }
+      ],
+      "medianMs": 3915.796
+    },
+    {
+      "size": "Small",
+      "workers": 2,
+      "runs": [
+        {
+          "jobId": "50cecb7f9ee480ba",
+          "wallMs": 36.793,
+          "mismatches": 0,
+          "contributions": [
+            8,
+            8
+          ]
+        },
+        {
+          "jobId": "cef7150913cc1dde",
+          "wallMs": 43.274,
+          "mismatches": 0,
+          "contributions": [
+            8,
+            8
+          ]
+        },
+        {
+          "jobId": "b19719e0f4aee69d",
+          "wallMs": 208.625,
+          "mismatches": 0,
+          "contributions": [
+            8,
+            8
+          ]
+        },
+        {
+          "jobId": "b95d2908fe3ac83c",
+          "wallMs": 368.906,
+          "mismatches": 0,
+          "contributions": [
+            8,
+            8
+          ]
+        },
+        {
+          "jobId": "e803f940e6089b77",
+          "wallMs": 271.479,
+          "mismatches": 0,
+          "contributions": [
+            8,
+            8
+          ]
+        }
+      ],
+      "medianMs": 208.625
+    },
+    {
+      "size": "Large",
+      "workers": 2,
+      "runs": [
+        {
+          "jobId": "5043ab87a3240d04",
+          "wallMs": 1935.947,
+          "mismatches": 0,
+          "contributions": [
+            24,
+            24
+          ]
+        },
+        {
+          "jobId": "a65f6de3f549034d",
+          "wallMs": 1887.85,
+          "mismatches": 0,
+          "contributions": [
+            24,
+            24
+          ]
+        },
+        {
+          "jobId": "9d0a96030c470f9e",
+          "wallMs": 1946.651,
+          "mismatches": 0,
+          "contributions": [
+            24,
+            24
+          ]
+        },
+        {
+          "jobId": "d4b74952f4b38a97",
+          "wallMs": 1823.737,
+          "mismatches": 0,
+          "contributions": [
+            24,
+            24
+          ]
+        },
+        {
+          "jobId": "a86295a01b7c1f28",
+          "wallMs": 1905.869,
+          "mismatches": 0,
+          "contributions": [
+            24,
+            24
+          ]
+        }
+      ],
+      "medianMs": 1905.869
+    }
+  ]
+}

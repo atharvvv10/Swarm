@@ -1,0 +1,83 @@
+{
+  "generatedAt": "2026-11-28T12:12:09.905Z",
+  "baseURL": "http://127.0.0.1:8080",
+  "workload": "montecarlo",
+  "width": 256,
+  "height": 256,
+  "workerCounts": [
+    1,
+    2
+  ],
+  "variants": [
+    {
+      "scheduler": "roundrobin",
+      "samples": 200000,
+      "samplesPerTask": 50000,
+      "tasks": 4,
+      "config": {
+        "samples": 200000,
+        "samplesPerTask": 50000,
+        "seed": 2026,
+        "quantity": "pi"
+      }
+    }
+  ],
+  "rows": [
+    {
+      "workload": "montecarlo",
+      "scheduler": "roundrobin",
+      "tileSize": "",
+      "maxIter": "",
+      "source": "",
+      "filter": "",
+      "samples": 200000,
+      "samplesPerTask": 50000,
+      "workers": 1,
+      "jobId": "1b0f2a43b6092016",
+      "tasks": 4,
+      "wallClockMs": 685.269,
+      "computeMsTotal": 7.999999998137355,
+      "queueMsTotal": 1638.42,
+      "resultMsTotal": 9.588999999999999,
+      "verificationMs": 0,
+      "bytesTotal": 16,
+      "unitsVerified": 4,
+      "mismatches": 0,
+      "retries": 0,
+      "recoveries": 0,
+      "activeWorkers": 1,
+      "throughputUnit": "samples",
+      "throughputUnits": 200000,
+      "throughputPerSecond": 291856,
+      "speedup": 1
+    },
+    {
+      "workload": "montecarlo",
+      "scheduler": "roundrobin",
+      "tileSize": "",
+      "maxIter": "",
+      "source": "",
+      "filter": "",
+      "samples": 200000,
+      "samplesPerTask": 50000,
+      "workers": 2,
+      "jobId": "d2c848fe38408c01",
+      "tasks": 4,
+      "wallClockMs": 300.353,
+      "computeMsTotal": 10.599999999627471,
+      "queueMsTotal": 593.294,
+      "resultMsTotal": 13.507000000000001,
+      "verificationMs": 0,
+      "bytesTotal": 16,
+      "unitsVerified": 4,
+      "mismatches": 0,
+      "retries": 0,
+      "recoveries": 0,
+      "activeWorkers": 2,
+      "throughputUnit": "samples",
+      "throughputUnits": 200000,
+      "throughputPerSecond": 665883,
+      "speedup": 1
+    }
+  ]
+}

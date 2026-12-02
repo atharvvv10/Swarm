@@ -1,0 +1,13 @@
+workload,scheduler,tileSize,maxIter,source,filter,samples,samplesPerTask,workers,jobId,tasks,wallClockMs,computeMsTotal,verificationMs,bytesTotal,unitsVerified,activeWorkers,throughputUnit,throughputPerSecond,speedup
+montecarlo,roundrobin,,,,,200000,50000,1,f8b2b7a0d63644fb,4,668.74,7.30,0.000,16,4,1,samples,299071,1
+montecarlo,roundrobin,,,,,200000,50000,2,030c791ce09e8ed4,4,299.81,11.90,0.000,16,4,2,samples,667094,2.231
+montecarlo,roundrobin,,,,,200000,50000,4,1a0f5654c2acfb6e,4,191.36,9.20,0.750,16,4,4,samples,1045145,3.495
+montecarlo,roundrobin,,,,,400000,50000,1,0f4484eaf2883258,8,1396.35,13.90,0.587,32,8,1,samples,286462,1
+montecarlo,roundrobin,,,,,400000,50000,2,7f451ecaa06edc09,8,641.30,16.90,0.000,32,8,2,samples,623736,2.177
+montecarlo,roundrobin,,,,,400000,50000,4,fc09e64c5f1907c3,8,290.14,25.70,1.042,32,8,4,samples,1378626,4.813
+montecarlo,pull,,,,,200000,50000,1,6893e355c55ee7c9,4,662.12,7.60,0.854,16,4,1,samples,302058,1
+montecarlo,pull,,,,,200000,50000,2,95f972ca0b1631d8,4,302.39,11.60,0.000,16,4,2,samples,661395,2.19
+montecarlo,pull,,,,,200000,50000,4,f31fb4fccd812e58,4,114.55,10.20,0.741,16,4,4,samples,1746039,5.78
+montecarlo,pull,,,,,400000,50000,1,fbe0dc7c80cd2598,8,1394.90,13.40,1.036,32,8,1,samples,286758,1
+montecarlo,pull,,,,,400000,50000,2,cf8d238027cdf1f1,8,654.64,16.50,0.000,32,8,2,samples,611020,2.131
+montecarlo,pull,,,,,400000,50000,4,e677cf2518a99b0b,8,293.99,25.10,1.020,32,8,4,samples,1360586,4.745

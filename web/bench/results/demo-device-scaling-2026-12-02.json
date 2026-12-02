@@ -1,0 +1,514 @@
+{
+  "generatedAt": "2026-12-02T08:46:09.714Z",
+  "scenario": "laptop and phone over Wi-Fi",
+  "scheduler": "roundrobin",
+  "verification": "sampled",
+  "mode": "distributed",
+  "warmups": 1,
+  "reps": 5,
+  "sizes": [
+    {
+      "name": "Small",
+      "config": {
+        "width": 256,
+        "height": 256,
+        "tileSize": 64,
+        "maxIter": 128,
+        "zoom": 1,
+        "centerX": -0.6,
+        "centerY": 0,
+        "palette": "magma"
+      }
+    },
+    {
+      "name": "Large",
+      "config": {
+        "width": 1024,
+        "height": 768,
+        "tileSize": 128,
+        "maxIter": 2500,
+        "zoom": 1,
+        "centerX": -0.6,
+        "centerY": 0,
+        "palette": "magma"
+      }
+    }
+  ],
+  "rows": [
+    {
+      "size": "Small",
+      "workers": 1,
+      "runs": [
+        {
+          "jobId": "7bb29e97c44edff5",
+          "wallMs": 496.809,
+          "mismatches": 0,
+          "recoveries": 0,
+          "contributions": [
+            16
+          ],
+          "unexpectedWorkers": false
+        },
+        {
+          "jobId": "b3b8f6f906ee8c80",
+          "wallMs": 705.929,
+          "mismatches": 0,
+          "recoveries": 0,
+          "contributions": [
+            16
+          ],
+          "unexpectedWorkers": false
+        },
+        {
+          "jobId": "4097a0779b6bd443",
+          "wallMs": 800.841,
+          "mismatches": 0,
+          "recoveries": 0,
+          "contributions": [
+            16
+          ],
+          "unexpectedWorkers": false
+        },
+        {
+          "jobId": "83dff3f0cce872af",
+          "wallMs": 741.815,
+          "mismatches": 0,
+          "recoveries": 0,
+          "contributions": [
+            16
+          ],
+          "unexpectedWorkers": false
+        },
+        {
+          "jobId": "6b00be111e7259f5",
+          "wallMs": 694.803,
+          "mismatches": 0,
+          "recoveries": 0,
+          "contributions": [
+            16
+          ],
+          "unexpectedWorkers": false
+        }
+      ],
+      "medianMs": 705.929
+    },
+    {
+      "size": "Small",
+      "workers": 2,
+      "runs": [
+        {
+          "jobId": "900038e01d4de0bd",
+          "wallMs": 734.645,
+          "mismatches": 0,
+          "recoveries": 2,
+          "contributions": [
+            16,
+            0
+          ]
+        },
+        {
+          "jobId": "4f1f548432bcb1b5",
+          "wallMs": 1811.346,
+          "mismatches": 0,
+          "recoveries": 0,
+          "contributions": [
+            14,
+            2
+          ]
+        },
+        {
+          "jobId": "c92d3d68ead6fd52",
+          "wallMs": 707.738,
+          "mismatches": 0,
+          "recoveries": 2,
+          "contributions": [
+            16,
+            0
+          ]
+        },
+        {
+          "jobId": "1eae150587158701",
+          "wallMs": 2116.881,
+          "mismatches": 0,
+          "recoveries": 0,
+          "contributions": [
+            14,
+            2
+          ]
+        },
+        {
+          "jobId": "1f4b41634fb2a6b8",
+          "wallMs": 733.786,
+          "mismatches": 0,
+          "recoveries": 2,
+          "contributions": [
+            16,
+            0
+          ]
+        }
+      ],
+      "medianMs": 734.645
+    },
+    {
+      "size": "Large",
+      "workers": 1,
+      "runs": [
+        {
+          "jobId": "f2500c54f8c1d9cd",
+          "wallMs": 3896.498,
+          "mismatches": 0,
+          "recoveries": 0,
+          "contributions": [
+            48
+          ],
+          "unexpectedWorkers": false
+        },
+        {
+          "jobId": "6aece02189e05bbd",
+          "wallMs": 3821.739,
+          "mismatches": 0,
+          "recoveries": 0,
+          "contributions": [
+            48
+          ],
+          "unexpectedWorkers": false
+        },
+        {
+          "jobId": "38042c9c648c710d",
+          "wallMs": 3885.158,
+          "mismatches": 0,
+          "recoveries": 0,
+          "contributions": [
+            48
+          ],
+          "unexpectedWorkers": false
+        },
+        {
+          "jobId": "4d6aca8efcaf81ef",
+          "wallMs": 3828.848,
+          "mismatches": 0,
+          "recoveries": 0,
+          "contributions": [
+            48
+          ],
+          "unexpectedWorkers": false
+        },
+        {
+          "jobId": "325f1b7a233f0697",
+          "wallMs": 3827.549,
+          "mismatches": 0,
+          "recoveries": 0,
+          "contributions": [
+            48
+          ],
+          "unexpectedWorkers": false
+        }
+      ],
+      "medianMs": 3828.848
+    },
+    {
+      "size": "Large",
+      "workers": 2,
+      "runs": [
+        {
+          "jobId": "e8625e5e7d954ca6",
+          "wallMs": 3245.831,
+          "mismatches": 0,
+          "recoveries": 2,
+          "contributions": [
+            48,
+            0
+          ]
+        },
+        {
+          "jobId": "1e108912e627b371",
+          "wallMs": 4290.237,
+          "mismatches": 0,
+          "recoveries": 2,
+          "contributions": [
+            48,
+            0
+          ]
+        },
+        {
+          "jobId": "af9cfb6c09b194f3",
+          "wallMs": 3398.201,
+          "mismatches": 0,
+          "recoveries": 2,
+          "contributions": [
+            48,
+            0
+          ]
+        },
+        {
+          "jobId": "28745cd16922a67c",
+          "wallMs": 5819.243,
+          "mismatches": 0,
+          "recoveries": 2,
+          "contributions": [
+            48,
+            0
+          ]
+        },
+        {
+          "jobId": "2720b5fb847feff1",
+          "wallMs": 3800.815,
+          "mismatches": 0,
+          "recoveries": 2,
+          "contributions": [
+            48,
+            0
+          ]
+        }
+      ],
+      "medianMs": 3800.815
+    }
+  ],
+  "repeatTrials": [
+    {
+      "size": "Small",
+      "warmup": {
+        "jobId": "624535b1b314477c",
+        "wallMs": 3421.895,
+        "mismatches": 0,
+        "recoveries": 0,
+        "contributions": [
+          14,
+          2
+        ]
+      },
+      "extra": [
+        {
+          "jobId": "ce50f55b1969b4e9",
+          "wallMs": 2131.243,
+          "mismatches": 0,
+          "recoveries": 0,
+          "contributions": [
+            14,
+            2
+          ]
+        },
+        {
+          "jobId": "89bb47fc666c20ad",
+          "wallMs": 1037.179,
+          "mismatches": 0,
+          "recoveries": 2,
+          "contributions": [
+            16,
+            0
+          ]
+        },
+        {
+          "jobId": "7fa708a3f04f0087",
+          "wallMs": 1347.755,
+          "mismatches": 0,
+          "recoveries": 0,
+          "contributions": [
+            14,
+            2
+          ]
+        },
+        {
+          "jobId": "f29e8eb9415cc72d",
+          "wallMs": 662.418,
+          "mismatches": 0,
+          "recoveries": 2,
+          "contributions": [
+            16,
+            0
+          ]
+        },
+        {
+          "jobId": "2e3ae1e397bb0b2e",
+          "wallMs": 2890.218,
+          "mismatches": 0,
+          "recoveries": 0,
+          "contributions": [
+            14,
+            2
+          ]
+        }
+      ],
+      "preliminary": [
+        {
+          "jobId": "07b2935c2094daa2",
+          "wallMs": 191.802,
+          "mismatches": 0,
+          "recoveries": 0,
+          "contributions": [
+            14,
+            2
+          ]
+        },
+        {
+          "jobId": "c5d3bdbcef7dd2c8",
+          "wallMs": 178.147,
+          "mismatches": 0,
+          "recoveries": 0,
+          "contributions": [
+            14,
+            2
+          ]
+        },
+        {
+          "jobId": "e944064513459c95",
+          "wallMs": 240.833,
+          "mismatches": 0,
+          "recoveries": 0,
+          "contributions": [
+            6,
+            10
+          ]
+        },
+        {
+          "jobId": "8c087eb33eb6a8a6",
+          "wallMs": 276.79,
+          "mismatches": 0,
+          "recoveries": 0,
+          "contributions": [
+            8,
+            8
+          ]
+        },
+        {
+          "jobId": "d3219445d5f5c0ec",
+          "wallMs": 263.469,
+          "mismatches": 0,
+          "recoveries": 0,
+          "contributions": [
+            7,
+            9
+          ]
+        },
+        {
+          "jobId": "3cefb6225e55dc03",
+          "wallMs": 392.562,
+          "mismatches": 0,
+          "recoveries": 0,
+          "contributions": [
+            8,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "size": "Large",
+      "warmup": {
+        "jobId": "8648732d10aac045",
+        "wallMs": 4032.422,
+        "mismatches": 0,
+        "recoveries": 2,
+        "contributions": [
+          48,
+          0
+        ]
+      },
+      "extra": [
+        {
+          "jobId": "740f4689b9603f4f",
+          "wallMs": 5785.994,
+          "mismatches": 0,
+          "recoveries": 2,
+          "contributions": [
+            48,
+            0
+          ]
+        },
+        {
+          "jobId": "543203bbba944ec9",
+          "wallMs": 4304.937,
+          "mismatches": 0,
+          "recoveries": 2,
+          "contributions": [
+            48,
+            0
+          ]
+        },
+        {
+          "jobId": "3845853db4b84b3b",
+          "wallMs": 7091.6,
+          "mismatches": 0,
+          "recoveries": 2,
+          "contributions": [
+            48,
+            0
+          ]
+        },
+        {
+          "jobId": "bea6f5778eec36a2",
+          "wallMs": 8325.93,
+          "mismatches": 0,
+          "recoveries": 2,
+          "contributions": [
+            48,
+            0
+          ]
+        },
+        {
+          "jobId": "21d0830e6ada94af",
+          "wallMs": 7817.905,
+          "mismatches": 0,
+          "recoveries": 2,
+          "contributions": [
+            48,
+            0
+          ]
+        },
+        {
+          "jobId": "e17d09ad7ecd3206",
+          "wallMs": 9207.015,
+          "mismatches": 0,
+          "recoveries": 2,
+          "contributions": [
+            48,
+            0
+          ]
+        }
+      ],
+      "preliminary": [
+        {
+          "jobId": "e642c579412459bb",
+          "wallMs": 1637.224,
+          "mismatches": 0,
+          "recoveries": 0,
+          "contributions": [
+            20,
+            28
+          ]
+        },
+        {
+          "jobId": "786fa94085200194",
+          "wallMs": 1869.236,
+          "mismatches": 0,
+          "recoveries": 0,
+          "contributions": [
+            24,
+            24
+          ]
+        },
+        {
+          "jobId": "5b8d59d27a19506c",
+          "wallMs": 2070.01,
+          "mismatches": 0,
+          "recoveries": 0,
+          "contributions": [
+            28,
+            20
+          ]
+        },
+        {
+          "jobId": "4fb07698db54e54a",
+          "wallMs": 4279.851,
+          "mismatches": 0,
+          "recoveries": 2,
+          "contributions": [
+            44,
+            4
+          ]
+        }
+      ]
+    }
+  ],
+  "notes": "Paired medians include reconnects and zero phone contribution if either occurred during the five consecutive measured jobs after warm-up."
+}

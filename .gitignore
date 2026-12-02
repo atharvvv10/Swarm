@@ -1,0 +1,33 @@
+# Go
+swarm.exe
+swarm.exe~
+swarm.next.exe
+*.test
+*.out
+
+# Node / frontend
+web/node_modules/
+web/dist/
+web/*.tsbuildinfo
+web/test-results/
+web/playwright-report/
+web/dist/bench/
+
+# Local archives / secrets
+Swarm-Complete.zip
+Swarm-Handoff-*.zip
+/HANDOFF_FOR_CHATGPT.md
+/*.log
+/test-upload.png
+swarm-state*/
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
