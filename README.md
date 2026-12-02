@@ -1,14 +1,28 @@
 # Swarm
 
-Swarm turns browsers on laptops and phones into a small compute cluster. A Go coordinator splits a job into tasks, sends them to devices that opt in, verifies the returned results, and assembles the output.
+**Run one computing job across laptops and phones, right in the browser.**
+
+Swarm splits a job into tasks, sends them to devices that opt in, and assembles the results. If a device drops out, the Go coordinator gives its unfinished work to another browser.
+
+[Watch recovery](#try-the-recovery-demo) · [Run Swarm locally](#quick-start) · [Read the Wi-Fi benchmark](docs/benchmarks.md#laptop-and-phone-over-wi-fi)
 
 ## Try the recovery demo
 
-Create a session, join from two browser windows or devices, and click **Run demo**. Close one worker window while the fractal is rendering. The remaining worker picks up its unfinished tiles. The live view marks reassigned tiles with dashed amber borders and shows who finished them.
+![Swarm recovery demo. Two browser workers start a fractal. Worker A disconnects, Worker B finishes the reassigned tiles, and the job completes.](docs/media/swarm-recovery.gif)
+
+In this capture, Worker A disconnects mid-render. Worker B finishes the two reassigned tiles, and the job completes all 96 tiles with zero sampled verification mismatches. Dashed amber borders show the handoff.
+
+1. Create a session and open the invite in two browser windows or on two devices.
+2. Click **Run demo** and watch the tile grid fill in.
+3. Close one worker window mid-render and watch the remaining browser finish the job.
 
 On trusted Wi-Fi, start Swarm with `-lan` and use **Show phone QR code** to join from a phone. [Full demo walkthrough](docs/demos.md#quick-recovery-demo)
 
 In an initial laptop-and-phone test, two large renders finished in 1.87 s and 2.07 s with both devices contributing. In the repeat series, phone reconnects erased the speed gain and the laptop still finished every render. The recorded runs reported zero sampled verification mismatches. [Benchmark results and raw data](docs/benchmarks.md#laptop-and-phone-over-wi-fi)
+
+## Dashboard
+
+![Swarm host dashboard showing session setup, a Mandelbrot preview, and the workload library.](docs/media/swarm-dashboard.png)
 
 ## Workloads
 
