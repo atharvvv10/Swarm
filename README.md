@@ -1,138 +1,102 @@
 # Swarm
 
-**Run one computing job across laptops and phones, right in the browser.**
+**One render. Two browsers. Close one and watch the other finish.**
 
-Swarm splits a job into tasks, sends them to devices that opt in, and assembles the results. If a device drops out, the Go coordinator gives its unfinished work to another browser.
+Swarm turns laptops and phones into a small compute cluster. A Go coordinator breaks a job into tasks, gives them to devices that opt in, and assembles the verified results.
 
-[Watch recovery](#try-the-recovery-demo) · [Run Swarm locally](#quick-start) · [Read the Wi-Fi benchmark](docs/benchmarks.md#laptop-and-phone-over-wi-fi)
+[Watch the handoff](#watch-a-worker-drop) · [Try it locally](#quick-start) · [See the Wi-Fi results](#tested-on-a-laptop-and-a-phone)
 
-## Try the recovery demo
+## Watch a worker drop
 
-![Swarm recovery demo. Two browser workers start a fractal. Worker A disconnects, Worker B finishes the reassigned tiles, and the job completes.](docs/media/swarm-recovery.gif)
+![Live Swarm capture. Two browsers begin rendering a fractal. Worker A disconnects, Worker B finishes the reassigned tiles, and the render completes.](docs/media/swarm-recovery.gif)
 
-In this capture, Worker A disconnects mid-render. Worker B finishes the two reassigned tiles, and the job completes all 96 tiles with zero sampled verification mismatches. Dashed amber borders show the handoff.
-
-1. Create a session and open the invite in two browser windows or on two devices.
-2. Click **Run demo** and watch the tile grid fill in.
-3. Close one worker window mid-render and watch the remaining browser finish the job.
-
-On trusted Wi-Fi, start Swarm with `-lan` and use **Copy invite** for the short link or **Show phone QR code** to join from a phone. [Full demo walkthrough](docs/demos.md#quick-recovery-demo)
-
-An early laptop-and-phone test exposed repeated Wi-Fi reconnects. After Swarm stopped sending dashboard history to worker browsers, both devices contributed to 10 consecutive large renders with zero reconnects and zero sampled verification mismatches. [Benchmark results and raw data](docs/benchmarks.md#physical-phone-retest)
-
-## Dashboard
-
-![Swarm host dashboard showing session setup, a Mandelbrot preview, and the workload library.](docs/media/swarm-dashboard.png)
-
-## Workloads
-
-The current build includes three workloads:
-
-- **Mandelbrot** — escape-time rendering partitioned into independently verifiable RGBA tiles.
-- **Monte Carlo** — seeded π estimation partitioned into independent sample counts.
-- **Batch image filters** — generated or host-uploaded source images filtered in overlapping, halo-aware tiles and reassembled into RGBA output. Uploads are PNG/JPEG, decoded and canonicalised by the coordinator; workers receive only their tile plus a one-pixel halo.
-
-With two devices ready, open **Benchmarks** and click **Run comparison**. Swarm runs the same fractal once on one device and once across devices, then shows both times and each device’s tile count.
+In this run, Worker A disconnects mid-render. Swarm requeues its **two unfinished tiles**, Worker B finishes them, and all **96 tiles** complete with zero sampled verification mismatches. Dashed amber borders mark the reassigned tiles.
 
 ## Quick start
 
-Prerequisites: Go 1.24+ and Node.js 22.12+ (see `web/package.json` engines; locked Vitest requires Node 22.12+).
+**You’ll need** Go 1.24+ and Node.js 22.12+.
 
 ```powershell
-# From the repository root in PowerShell
+git clone https://github.com/atharvvv10/Swarm.git
+cd Swarm
 go build -o swarm.exe ./cmd/swarm
 cd web
 npm ci
 npm run build
 cd ..
-.\swarm.exe -addr 127.0.0.1:8080 -static web/dist -verification sampled
-```
-
-Open <http://127.0.0.1:8080>, create a session, then open the invitation URL in one or more other browser tabs or devices. After participants approve and become READY, launch a workload. The host UI reconstructs the image or aggregate from accepted results only.
-
-Use `-lan` to bind to all interfaces and advertise a LAN URL. Only do this on a trusted network.
-
-Optional operational flags:
-
-```powershell
-# HTTPS/WSS with operator-supplied certificates
-.\swarm.exe -addr 127.0.0.1:8443 -static web/dist -tls-cert cert.pem -tls-key key.pem
-
-# Atomic state snapshots and restart recovery
-.\swarm.exe -addr 127.0.0.1:8080 -static web/dist -state-dir .\swarm-state
-
-# Opt-in operator auth for privileged host REST calls
-$env:SWARM_AUTH_TOKEN = 'a-long-random-secret-value'
 .\swarm.exe -addr 127.0.0.1:8080 -static web/dist
 ```
 
-The browser then shows an operator login screen before host controls. The operator token is optional; without it the original localhost prototype behavior is unchanged. See [security.md](docs/security.md) and [operations.md](docs/operations.md) for the trust boundary. State files contain bearer tokens and result bytes; protect them accordingly.
+1. Open <http://127.0.0.1:8080> and select **Create session**.
+2. Open the invite in two browser windows, select **Approve and join** in each one, and keep both worker pages visible.
+3. Select **Run demo** on the host. Close one worker window while it has tiles in progress, then look for **Tile recovery** on the Jobs page.
 
-## Common commands
+For a phone on the same trusted Wi-Fi, start the coordinator with `-lan` and use **Copy invite** or **Show phone QR code**. [Full demo walkthrough](docs/demos.md#quick-recovery-demo) · [LAN setup and operator sign-in](docs/operations.md)
 
-```powershell
-.\scripts\verify.ps1          # gofmt, go vet, go test, race detector, web build, Vitest, dependency audit, Playwright, release build
-.\scripts\verify-recovery.ps1 # worker loss under pull, static, roundrobin, adaptive
-.\scripts\verify-full.ps1     # SWARM_VERIFICATION=full under all four schedulers
-.\scripts\benchmark.ps1       # real Chromium workers, 1/2/4 workers, writes bench/results
-```
+![Swarm host dashboard with session setup, a fractal preview, and three workload cards.](docs/media/swarm-dashboard.png)
 
-Playwright runs Chromium, Firefox, desktop WebKit, and WebKit with an `iPhone 13` profile. `npm run test:e2e:auth` runs a separate Chromium suite with operator authentication. See the [physical-device runbook](docs/physical-runbook.md) for broader hardware testing.
+## Run your own comparison
 
-Individual commands:
+With two devices ready, choose **Benchmarks → Run comparison**. Swarm runs the same fractal first on one device and then across devices. The results show both wall-clock times, each device’s tile count, and any reconnects, recovered tasks, or sampled verification mismatches.
 
-```powershell
-go test ./...
-go vet ./...
-cd web
-npm test
-npx playwright install chromium firefox webkit
-npm run test:e2e
-npm run test:e2e:auth
-npm run bench
-```
+![Guided benchmark from a real run showing one browser worker versus two browser workers on the same computer, with elapsed time and tile counts.](docs/media/swarm-benchmark.png)
 
-## Repository layout
+This capture uses two browser workers on one machine. For a laptop-and-phone comparison, join from both devices and keep the same workload settings. [Benchmark methodology](docs/benchmarks.md)
 
-| Path | Purpose |
+## Tested on a laptop and a phone
+
+Large renders exposed a problem as job history grew: worker browsers were receiving dashboard updates, including finished images. Swarm now sends that history only to hosts.
+
+| Measured check | Before | After |
+| --- | ---: | ---: |
+| Worker WebSocket payload across 10 local renders | 802.92 MB | 0.33 MB |
+| Median large-render time with a laptop and phone over Wi-Fi | 3.80 s | 1.90 s |
+| Large Wi-Fi runs requiring task recovery | 5 of 5 | 0 of 10 |
+
+In the Wi-Fi retest, **both devices contributed to all ten renders**. The phone completed **237 of 480 tiles** with zero reconnects. The traffic figures come from a separate same-computer test. The Wi-Fi figures describe the sessions measured on this laptop and phone. [Raw Wi-Fi results](web/bench/results/phone-reconnect-2026-12-03.json) · [Worker traffic results](web/bench/results/worker-traffic-2026-12-02.json)
+
+## What you can run
+
+| Workload | What each worker does |
 | --- | --- |
-| `cmd/swarm` | Coordinator binary and CLI flags |
-| `internal/protocol` | Versioned JSON envelope and typed payloads |
-| `internal/transport` | WebSocket hub, bounded queues, limits, rate limiting with backpressure |
-| `internal/coordinator` | Authoritative state transitions, leases, recovery, scheduling calls |
-| `internal/cluster` | Worker registry, capabilities, heartbeats, calibration |
-| `internal/scheduler` | Pluggable snapshot-based policies |
-| `internal/workloads` | Bundled workload definitions, partition/verify/aggregate |
-| `internal/verification` | Structural, sampled, and full verification modes |
-| `internal/metrics` | Coordinator-side measurements and reports |
-| `internal/persistence` | Versioned, atomic state snapshots for restart recovery |
-| `internal/api` | REST endpoints and static frontend hosting |
-| `web/src` | React host UI, participant runtime, Web Worker kernels |
-| `web/e2e` | Real-browser end-to-end validation |
-| `web/bench` | Real-browser benchmark runner |
-| `docs` | Architecture, protocol, operations, and limitations |
+| Mandelbrot | Computes a tile of the fractal image. |
+| Monte Carlo | Samples a share of the points used to estimate π. |
+| Batch image filters | Applies a filter to a tile from a generated image or a PNG/JPEG you upload. |
 
-## Documentation
+## How it works
 
-- [Architecture](docs/architecture.md)
-- [Wire protocol](docs/protocol.md)
-- [Scheduling](docs/scheduling.md)
-- [Fault tolerance](docs/fault-tolerance.md)
-- [Security](docs/security.md)
-- [Operations: TLS, state, replay](docs/operations.md)
-- [Benchmark methodology and results](docs/benchmarks.md)
-- [Validation](docs/validation.md)
-- [Demo script](docs/demos.md)
-- [Limitations](docs/limitations.md)
-- [Image upload design](docs/image-upload-v2.md)
-- [Project status](PROJECT_STATUS.md)
-- [Review fixes](REVIEW_FIXES.md)
+```mermaid
+flowchart LR
+    H["Host dashboard"] -->|Submit job| C["Go coordinator"]
+    C -->|Lease tasks| B["Browsers running Web Workers"]
+    B -->|Return results| C
+    C -->|Dashboard updates and accepted results| H
+    C -->|Requeue work on worker loss| C
+```
 
-## Design constraints
+The coordinator owns job and lease state. Scheduling policies choose which tasks to assign, and each browser runs bundled kernels in Web Workers after the user approves. Results are checked against the coordinator’s verification rules before the host assembles the output. [Architecture](docs/architecture.md) · [Wire protocol](docs/protocol.md) · [Fault recovery](docs/fault-tolerance.md)
 
-- The coordinator is the only writer of tasks, leases, jobs, and worker availability.
-- Schedulers receive immutable snapshots and never mutate state directly.
-- Participants run only bundled kernels in Web Workers after explicit consent.
-- Result checksums detect transport/corruption; sampled recomputation checks correctness.
-- All timings in reports come from coordinator clocks, never from subtracting device timestamps.
-- No simulated workers, fabricated metrics, or fake distributed execution exist in this codebase.
+## Development and verification
+
+From the repository root in PowerShell, build the app as shown above and install the browser runtimes:
+
+```powershell
+cd web
+npx playwright install chromium firefox webkit
+cd ..
+go test ./...
+.\scripts\verify.ps1
+```
+
+| Command | What it checks |
+| --- | --- |
+| `.\scripts\verify.ps1` | Go and frontend tests, race detection, browser checks, and build |
+| `.\scripts\verify-recovery.ps1` | Worker loss across all four schedulers |
+| `.\scripts\verify-full.ps1` | Full result verification across all four schedulers |
+| `.\scripts\benchmark.ps1` | Repeated Chromium worker measurements |
+
+Coordinator code lives in `cmd/swarm` and `internal/`. The React host UI and Web Worker runtime live in `web/src`. Browser tests are in `web/e2e` and `web/e2e-auth`.
+
+Swarm is designed for local use and trusted LAN demos. See the [security model](docs/security.md), [operations guide](docs/operations.md), and [known limitations](docs/limitations.md) for deployment details.
+
+[MIT License](LICENSE)
