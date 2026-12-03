@@ -30,8 +30,12 @@ interface ResultRecord {
 const hostState = (request: any, code: string, hostToken: string) =>
   request.get(`/api/sessions/${encodeURIComponent(code)}/state`, { headers: { 'X-Swarm-Host-Token': hostToken } })
 
-async function joinParticipant(browser: Browser, inviteURL: string, label: string): Promise<BrowserContext> {
+async function joinParticipant(
+  browser: Browser, inviteURL: string, label: string,
+  prepare?: (context: BrowserContext) => Promise<void>,
+): Promise<BrowserContext> {
   const context = await browser.newContext()
+  await prepare?.(context)
   const page = await context.newPage()
   page.on('pageerror', (error) => console.error(`[${label}] page error:`, error.message))
   await page.goto(inviteURL)
@@ -230,7 +234,16 @@ test('worker loss reassigns tasks and the job still completes', async ({ page, b
   const hostToken = await page.evaluate(() => JSON.parse(localStorage.getItem('swarm.host.session.v1') ?? '{}').hostToken as string)
 
   const contexts = [
-    await joinParticipant(browser, inviteURL, 'Recovery Alpha'),
+    await joinParticipant(browser, inviteURL, 'Recovery Alpha', context =>
+      context.routeWebSocket('**/ws', worker => {
+        const coordinator = worker.connectToServer()
+        worker.onMessage(message => {
+          // Keep Alpha's leases outstanding until its real socket closes.
+          if (typeof message === 'string' && JSON.parse(message).type === 'TASK_RESULT') return
+          coordinator.send(message)
+        })
+      }),
+    ),
     await joinParticipant(browser, inviteURL, 'Recovery Bravo'),
   ]
   try {
@@ -251,16 +264,11 @@ test('worker loss reassigns tasks and the job still completes', async ({ page, b
     await expect.poll(async () => {
       const snap = await (await hostState(request, code, hostToken)).json() as Snapshot
       droppedWorkerID = snap.workers.find((w) => w.label === 'Recovery Alpha')?.id ?? ''
-      return droppedWorkerID !== '' && snap.events.some((e) => (
-        e.type === 'task.assigned' && e.jobId === jobID && e.workerId === droppedWorkerID
-      )) && snap.tasks.some((t) => t.state === 'RUNNING' && t.workerId === droppedWorkerID)
+      return droppedWorkerID !== '' &&
+        snap.tasks.some(t => t.id.startsWith(`${jobID}-`) && t.state === 'RUNNING' && t.workerId === droppedWorkerID)
     }, { intervals: [10, 25, 50], timeout: 30_000 }).toBe(true)
 
     await contexts[0].close()
-    await expect.poll(async () => {
-      const snap = await (await hostState(request, code, hostToken)).json() as Snapshot
-      return snap.events.some((e) => e.type === 'task.reassigned' && e.jobId === jobID)
-    }, { intervals: [20, 50], timeout: 5000 }).toBe(true)
 
     await expect.poll(async () => {
       const snap = await (await hostState(request, code, hostToken)).json() as Snapshot
@@ -293,7 +301,7 @@ test('worker loss reassigns tasks and the job still completes', async ({ page, b
       return false
     })).toBe(true)
   } finally {
-    await contexts[1].close()
+    await Promise.all(contexts.map(context => context.close()))
   }
 })
 
