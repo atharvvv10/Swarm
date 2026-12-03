@@ -36,7 +36,7 @@ export function Overview({
   const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'selected'>('idle')
   const [showQR, setShowQR] = useState(false)
   const inviteRef = useRef<HTMLInputElement>(null)
-  const inviteURL = credentials?.inviteURL
+  const inviteURL = credentials?.shortInviteURL ?? credentials?.inviteURL
   const inviteHost = inviteURL ? new URL(inviteURL, window.location.origin).hostname : ''
   const localInvite = inviteHost === 'localhost' || inviteHost === '127.0.0.1' || inviteHost === '[::1]'
 
@@ -121,7 +121,7 @@ export function Overview({
               </div>
               <label className="field session-link-label" htmlFor="invitation-url">Invite link</label>
               <div className="invite-row">
-                <input id="invitation-url" className="input" readOnly value={credentials.inviteURL} aria-label="Invitation URL" ref={inviteRef} onFocus={(event) => event.target.select()} />
+                <input id="invitation-url" className="input" readOnly value={inviteURL} aria-label="Invitation URL" ref={inviteRef} onFocus={(event) => event.target.select()} />
                 <Button variant="primary" onClick={() => void copyInvite()}>
                   {copyStatus === 'copied' ? <Check size={16} /> : <Copy size={16} />}
                   {copyStatus === 'copied' ? 'Copied' : 'Copy invite'}
@@ -135,12 +135,12 @@ export function Overview({
                     : 'Open this link on another device on the same Wi-Fi, or in a second browser window.'}
               </p>
               <div className="invite-actions">
-                <a className="text-action" href={credentials.inviteURL} target="_blank" rel="noopener noreferrer">Open invite <ArrowUpRight size={16} /></a>
+                <a className="text-action" href={inviteURL} target="_blank" rel="noopener noreferrer">Open invite <ArrowUpRight size={16} /></a>
                 {!localInvite && <button className="text-action" type="button" aria-expanded={showQR} onClick={() => setShowQR((open) => !open)}>
                   <QrCode size={16} /> {showQR ? 'Hide phone QR code' : 'Show phone QR code'}
                 </button>}
               </div>
-              {!localInvite && showQR && <InviteCode key={credentials.inviteURL} url={credentials.inviteURL} />}
+              {!localInvite && showQR && inviteURL && <InviteCode key={inviteURL} url={inviteURL} />}
             </div>
             <div className="session-next">
               <span className="overview-icon">{ready.length ? <CirclePlay size={22} /> : <Laptop size={22} />}</span>

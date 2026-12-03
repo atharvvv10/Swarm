@@ -13,6 +13,7 @@ import (
 	"log/slog"
 	"net/http"
 	"net/http/httptest"
+	"net/url"
 	"strconv"
 	"strings"
 	"sync"
@@ -402,6 +403,43 @@ func waitSnapshot(t *testing.T, client *http.Client, baseURL string, sess create
 	}
 	t.Fatal("snapshot condition timed out")
 	return snapshot{}
+}
+
+func TestShortInviteRedirectsToParticipantJoin(t *testing.T) {
+	srv, _ := newTestServer(t)
+	client := &http.Client{
+		Timeout: 10 * time.Second,
+		CheckRedirect: func(*http.Request, []*http.Request) error {
+			return http.ErrUseLastResponse
+		},
+	}
+	res := request(t, client, http.MethodPost, srv.URL+"/api/sessions", map[string]any{"label": "short link"}, nil)
+	if res.StatusCode != http.StatusCreated {
+		t.Fatalf("create session status = %d", res.StatusCode)
+	}
+	created := decodeResponse[struct {
+		Code           string `json:"code"`
+		InviteURL      string `json:"inviteURL"`
+		ShortInviteURL string `json:"shortInviteURL"`
+	}](t, res)
+	short, err := url.Parse(created.ShortInviteURL)
+	if err != nil || !strings.HasPrefix(short.Path, "/j/") || len(created.ShortInviteURL) >= len(created.InviteURL) {
+		t.Fatal("expected a shorter /j/ invite")
+	}
+	long, err := url.Parse(created.InviteURL)
+	if err != nil {
+		t.Fatal(err)
+	}
+	res = request(t, client, http.MethodGet, srv.URL+short.Path, nil, nil)
+	res.Body.Close()
+	if res.StatusCode != http.StatusFound || res.Header.Get("Location") != long.RequestURI() || res.Header.Get("Cache-Control") != "no-store" {
+		t.Fatal("short invite did not redirect to the participant join URL")
+	}
+	res = request(t, client, http.MethodGet, srv.URL+"/j/"+created.Code, nil, nil)
+	res.Body.Close()
+	if res.StatusCode != http.StatusNotFound {
+		t.Fatal("public room code must not grant participant access")
+	}
 }
 
 func TestLiveWorkerEventHasPublishedMetadata(t *testing.T) {

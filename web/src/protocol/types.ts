@@ -284,6 +284,7 @@ export interface CreatedSession {
   hostToken: string
   participantToken: string
   inviteURL: string
+  shortInviteURL?: string
   createdAt: string
   expiresAt: string
 }

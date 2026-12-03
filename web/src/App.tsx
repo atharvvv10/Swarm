@@ -11,6 +11,7 @@ import { Jobs } from './pages/Jobs'
 import { Events } from './pages/Events'
 import { Settings } from './pages/Settings'
 import { useSwarm } from './state/useSwarm'
+import { useGuidedBenchmark } from './hooks/useGuidedBenchmark'
 import type { WorkloadID } from './lib/workloadCatalog'
 
 // Recharts is only needed on the Benchmarks page. Loading it on demand keeps
@@ -33,6 +34,7 @@ function HostApp() {
   const [busy, setBusy] = useState(false)
   const [initialWorkload, setInitialWorkload] = useState<WorkloadID>('mandelbrot')
   const swarm = useSwarm()
+  const guided = useGuidedBenchmark(swarm.credentials, swarm.snapshot, swarm.operatorToken, swarm.submitJob)
 
   useEffect(() => {
     const handler = () => setPage(pageFromHash())
@@ -87,7 +89,7 @@ function HostApp() {
             snapshot={swarm.snapshot}
             credentials={swarm.credentials}
             events={swarm.events}
-            busy={busy}
+            busy={busy || guided.phase !== null}
             onCreate={async (label) => run(async () => { await swarm.createSession(label) })}
             onNavigate={navigate}
             onRunDemo={() => run(async () => {
@@ -109,7 +111,7 @@ function HostApp() {
             initialWorkload={initialWorkload}
             hasSession={Boolean(swarm.credentials)}
             onStartSession={() => navigate('overview')}
-            busy={busy}
+            busy={busy || guided.phase !== null}
             error={swarm.error}
             onUploadImage={(file) => swarm.uploadImage(file)}
             onSubmit={async (payload) => run(async () => {
@@ -129,7 +131,8 @@ function HostApp() {
         )}
         {page === 'benchmarks' && (
           <Suspense fallback={<div className="panel-loading mono">Loading benchmark charts…</div>}>
-            <Benchmarks jobs={swarm.snapshot?.jobs ?? []} metrics={swarm.snapshot?.metrics ?? []} />
+            <Benchmarks jobs={swarm.snapshot?.jobs ?? []} metrics={swarm.snapshot?.metrics ?? []}
+              guided={guided} busy={busy} hasSession={!!swarm.credentials} onOpenOverview={() => navigate('overview')} />
           </Suspense>
         )}
         {page === 'events' && <Events events={swarm.events} />}

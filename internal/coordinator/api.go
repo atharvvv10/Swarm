@@ -15,6 +15,10 @@ func (c *Coordinator) SessionByCode(code string) (*session.Session, error) {
 	return c.sessions.ByCode(code)
 }
 
+func (c *Coordinator) SessionByInviteKey(key string) (*session.Session, error) {
+	return c.sessions.ByInviteKey(key)
+}
+
 func (c *Coordinator) AuthorizeHostByCode(code, token string) (*session.Session, error) {
 	s, err := c.sessions.ByCode(code)
 	if err != nil {

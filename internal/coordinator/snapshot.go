@@ -13,8 +13,7 @@ import (
 	"github.com/swarm-project/swarm/internal/workloads"
 )
 
-// Snapshot is the authoritative state delivered to the host UI and, via
-// SESSION_STATE broadcasts, to participants in the same trusted session. Every
+// Snapshot is the authoritative state delivered to authenticated hosts. Every
 // value is read from live coordinator stores; no derived metric is fabricated.
 // Credentials, connection ownership and in-flight lease IDs are omitted.
 type Snapshot struct {

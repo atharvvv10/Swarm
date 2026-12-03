@@ -1,5 +1,9 @@
 # Benchmarks
 
+## Guided comparison
+
+Join with at least two ready browser workers in one session, then choose **Benchmarks → Run comparison**. Keep the worker tabs visible. Swarm runs the same 768 × 512 Mandelbrot job in single-device and shared modes using round-robin scheduling and sampled verification. Both jobs appear in **Jobs**, and the guided result shows wall-clock times, per-device tile counts, reconnects, recoveries, and mismatches. Each click runs one pair. Use repeated trials for performance claims.
+
 ## Method
 
 Benchmarks are produced by `scripts/benchmark.ps1` / `web/bench/distributed.mjs`, which:
@@ -50,6 +54,30 @@ The laptop hosted the coordinator and one Chromium worker. A phone contributed t
 | Large | 3.83 s | 3.80 s | 5 of 5 |
 
 In the preliminary series, the five small measured jobs had a 263 ms median, with both devices contributing each time. The first two measured large jobs finished in 1.87 s and 2.07 s with both devices contributing. The next large run took 4.28 s and recovered two leases. During the repeat series the phone finished tiles in two of the five measured small runs. For all five measured large runs, the laptop completed every tile after the phone's leases were recovered. There were zero sampled verification mismatches across the measured jobs. [Wi-Fi timing report](../web/bench/results/demo-device-scaling-2026-12-02.json) · [Two-device procedure](demos.md#quick-recovery-demo)
+
+## Worker traffic after removing dashboard broadcasts
+
+On December 2, the before and after builds each ran ten consecutive 1024 × 768 Mandelbrot renders in a single session, with round-robin scheduling, sampled verification, one host dashboard and two Chromium workers on the same computer. The browser recorded incoming WebSocket payload bytes for the worker sockets.
+
+| Worker measurement | Before | After |
+| --- | ---: | ---: |
+| Total received by both workers | 802.92 MB | 0.33 MB |
+| Dashboard payload received by workers | 802.59 MB | 0 MB |
+| Largest dashboard snapshot received by a worker | 42.12 MB | 0 MB |
+| Jobs completed by both workers | 10 of 10 | 10 of 10 |
+| Worker reconnects | 0 | 0 |
+
+Neither version recorded sampled verification mismatches. This run reproduces the traffic growth in the old version. [Raw results](../web/bench/results/worker-traffic-2026-12-02.json)
+
+### Physical phone retest
+
+On December 3, the updated coordinator ran ten consecutive 1024 × 768 Mandelbrot renders in one Wi-Fi session. The laptop hosted the coordinator, a visible host dashboard, and one Chromium worker. The phone joined using the short invite and stayed ready through the final check. Each render used 128 px tiles, 2,500 max iterations, round-robin scheduling, and sampled verification.
+
+- Both devices contributed to all ten jobs. The phone finished 237 of 480 tiles.
+- The coordinator recorded zero phone reconnects, task recoveries, and sampled verification mismatches.
+- The median wall-clock time was 1.90 s. The December 2 phone repeat had a 3.80 s median and needed recovery in all five measured large jobs. These are separate Wi-Fi sessions.
+
+[Phone retest data](../web/bench/results/phone-reconnect-2026-12-03.json)
 
 ## Runner controls
 

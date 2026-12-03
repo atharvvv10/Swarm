@@ -646,8 +646,9 @@ func (c *Coordinator) assignIdleLocked(sessionID string) {
 }
 
 func (c *Coordinator) broadcastState(sessionID string) {
-	snap := c.snapshot(sessionID)
-	c.hub.Broadcast(sessionID, protocol.New(protocol.SessionState, util.RandomHex(8), sessionID, snap))
+	c.hub.BroadcastHosts(sessionID, func() protocol.Message {
+		return protocol.New(protocol.SessionState, util.RandomHex(8), sessionID, c.snapshot(sessionID))
+	})
 }
 
 // broadcastStateLocked is an alias retained for call sites that already hold

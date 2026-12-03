@@ -168,7 +168,7 @@ export function useSwarm() {
     return created
   }, [setCredentials, authHeaders])
 
-  const submitJob = useCallback(async (payload: SubmitPayload): Promise<JobInfo> => {
+  const submitJob = useCallback(async (payload: SubmitPayload, signal?: AbortSignal): Promise<JobInfo> => {
     if (!credentials) throw new Error('no active session')
     const res = await fetch(`/api/sessions/${encodeURIComponent(credentials.code)}/jobs`, {
       method: 'POST',
@@ -177,6 +177,7 @@ export function useSwarm() {
         'X-Swarm-Host-Token': credentials.hostToken,
       }),
       body: JSON.stringify(payload),
+      signal,
     })
     const body = (await res.json()) as JobInfo & { error?: string }
     if (!res.ok) throw new Error(body.error ?? `job submission failed: ${res.status}`)

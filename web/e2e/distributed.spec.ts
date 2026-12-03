@@ -6,6 +6,8 @@ interface Snapshot {
     state: string
     totalTasks: number
     workloadId: string
+    mode?: string
+    config?: Record<string, unknown>
     output?: { source?: string; filter?: string; format?: string }
   }>
   tasks: Array<{ id: string; state: string; workerId?: string; previousWorkerId?: string }>
@@ -186,6 +188,37 @@ test('two real browser workers execute a distributed image filter batch', async 
     }
     return count
   })).toBeGreaterThan(1000)
+})
+
+test('guided benchmark runs the same workload on one worker and then on two', async ({ page, browser, request }) => {
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Create session' }).click()
+  const invite = await page.getByLabel('Invitation URL').inputValue()
+  expect(new URL(invite).pathname).toMatch(/^\/j\/[a-z2-7]{16}$/)
+  const code = (await page.locator('.room-code').textContent())!.trim()
+  const hostToken = await page.evaluate(() => JSON.parse(localStorage.getItem('swarm.host.session.v1')!).hostToken as string)
+  await page.getByRole('button', { name: 'Benchmarks', exact: true }).click()
+  const run = page.getByRole('button', { name: 'Run comparison' })
+  await expect(run).toBeDisabled()
+  const first = await joinParticipant(browser, invite, 'Benchmark Alpha')
+  await expect(run).toBeDisabled()
+  const second = await joinParticipant(browser, invite, 'Benchmark Bravo')
+  try {
+    await expect(run).toBeEnabled()
+    await run.click()
+    const result = page.getByRole('region', { name: 'Guided comparison results' })
+    await expect(result).toContainText('One-device time ÷ shared time', { timeout: 60_000 })
+    await expect(result).toContainText('Benchmark Alpha')
+    await expect(result).toContainText('Benchmark Bravo')
+    await expect(result).toContainText('0 reconnects · 0 recovered tasks · 0 sampled mismatches')
+    const snap = await (await hostState(request, code, hostToken)).json() as Snapshot
+    expect(snap.jobs.map(job => [job.mode, job.state])).toEqual([['single', 'COMPLETED'], ['distributed', 'COMPLETED']])
+    expect(snap.jobs[0]!.config).toEqual(snap.jobs[1]!.config)
+    expect(snap.jobs.map(job => Object.keys(snap.metrics.find(metrics => metrics.jobId === job.id)!.workerTasks).length)).toEqual([1, 2])
+  } finally {
+    await first.close()
+    await second.close()
+  }
 })
 
 test('worker loss reassigns tasks and the job still completes', async ({ page, browser, request }) => {

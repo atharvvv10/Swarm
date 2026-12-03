@@ -77,7 +77,12 @@ func (c *Client) Enqueue(m protocol.Message) bool {
 	default:
 		// Slow consumer: drop the connection rather than blocking coordinator
 		// state transitions on a stalled TCP socket.
-		c.Close()
+		if c.hub != nil {
+			role, sessionID, workerID := c.Identity()
+			c.hub.log.Warn("websocket queue full", "client", c.ID, "role", role,
+				"session", sessionID, "worker", workerID, "messageType", m.Type, "frameBytes", len(b))
+		}
+		c.closeNow()
 		return false
 	}
 }
@@ -92,6 +97,15 @@ func (c *Client) Close() {
 	c.once.Do(func() {
 		close(c.done)
 		c.Conn.Close(websocket.StatusNormalClosure, "closed")
+	})
+}
+
+func (c *Client) closeNow() {
+	c.once.Do(func() {
+		close(c.done)
+		if c.Conn != nil {
+			_ = c.Conn.CloseNow()
+		}
 	})
 }
 
@@ -225,7 +239,10 @@ func (h *Hub) writer(c *Client) {
 			err := c.Conn.Write(ctx, websocket.MessageText, b)
 			cancel()
 			if err != nil {
-				c.Close()
+				role, sessionID, workerID := c.Identity()
+				h.log.Warn("websocket write ended", "client", c.ID, "role", role,
+					"session", sessionID, "worker", workerID, "frameBytes", len(b), "error", err)
+				c.closeNow()
 				return
 			}
 			c.mu.Lock()
@@ -276,25 +293,32 @@ func (h *Hub) sendError(c *Client, code, message string) {
 		protocol.ErrorPayload{Code: code, Message: message}))
 }
 
-// Broadcast sends a message to every client in a session. Never blocks.
-func (h *Hub) Broadcast(sessionID string, m protocol.Message) {
+// BroadcastHosts sends dashboard data only to authenticated host sockets.
+// Build the message lazily because worker-only sessions do not use it.
+func (h *Hub) BroadcastHosts(sessionID string, build func() protocol.Message) {
 	h.mu.RLock()
 	targets := make([]*Client, 0, len(h.clients))
 	for _, c := range h.clients {
-		_, sid, _ := c.Identity()
-		if sid == sessionID {
+		role, sid, _ := c.Identity()
+		if role == "host" && sid == sessionID {
 			targets = append(targets, c)
 		}
 	}
 	h.mu.RUnlock()
+	if len(targets) == 0 {
+		return
+	}
+	m := build()
 	for _, c := range targets {
 		c.Enqueue(m)
 	}
 }
 
 func (h *Hub) BroadcastEvent(sessionID string, event any) {
-	h.Broadcast(sessionID, protocol.New(protocol.ClusterEvent, util.RandomHex(8), sessionID,
-		protocol.ClusterEventPayload{Event: event}))
+	h.BroadcastHosts(sessionID, func() protocol.Message {
+		return protocol.New(protocol.ClusterEvent, util.RandomHex(8), sessionID,
+			protocol.ClusterEventPayload{Event: event})
+	})
 }
 
 // ByConnectionID resolves the socket that owns a coordinator-issued connection

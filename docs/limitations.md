@@ -21,7 +21,7 @@ This is a working distributed compute prototype, not a production cluster manage
 - **No Byzantine consensus.** There is no quorum, reputation, slashing, or cryptographic proof of computation.
 - **Bearer URL.** The invitation URL contains a participant capability token. Anyone with it can join.
 - **Shared operator token.** When enabled, one bearer secret gates host REST access; it does not identify individual operators or rotate itself.
-- **Session-wide state is visible to participants.** `SESSION_STATE` omits credentials, connection IDs, and lease IDs, but participants in the same session can still observe its workers, jobs, metrics, and events. It is not a confidential per-participant view.
+- **Task data is visible to the assigned participant.** Dashboard state and events go to hosts. Participants can inspect task parameters and any input data their browser receives.
 
 ## Workload limitations
 

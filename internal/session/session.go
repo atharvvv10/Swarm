@@ -3,9 +3,12 @@
 package session
 
 import (
+	"crypto/sha256"
 	"crypto/subtle"
+	"encoding/base32"
 	"errors"
 	"sort"
+	"strings"
 	"sync"
 	"time"
 
@@ -27,6 +30,13 @@ type Session struct {
 
 func (s *Session) Expired(now time.Time) bool { return !now.Before(s.ExpiresAt) }
 
+// InviteKey is an independent lookup capability derived from the existing
+// participant credential so it can be rebuilt when a session is restored.
+func (s *Session) InviteKey() string {
+	digest := sha256.Sum256([]byte("swarm invite v1:" + s.ParticipantToken))
+	return strings.ToLower(base32.StdEncoding.EncodeToString(digest[:10]))
+}
+
 // Public returns a copy safe to serialise to clients. Credentials are omitted.
 func (s *Session) Public() Session {
 	copy := *s
@@ -41,6 +51,7 @@ type Manager struct {
 	mu       sync.RWMutex
 	byID     map[string]*Session
 	byCode   map[string]*Session
+	byInvite map[string]*Session
 	ttl      time.Duration
 	now      func() time.Time
 	onExpire func(*Session)
@@ -51,10 +62,11 @@ func NewManager(ttl time.Duration) *Manager {
 		ttl = 4 * time.Hour
 	}
 	return &Manager{
-		byID:   make(map[string]*Session),
-		byCode: make(map[string]*Session),
-		ttl:    ttl,
-		now:    time.Now,
+		byID:     make(map[string]*Session),
+		byCode:   make(map[string]*Session),
+		byInvite: make(map[string]*Session),
+		ttl:      ttl,
+		now:      time.Now,
 	}
 }
 
@@ -79,14 +91,26 @@ func (m *Manager) Create(label string) *Session {
 			ExpiresAt:        now.Add(m.ttl),
 		}
 		m.mu.Lock()
-		if _, exists := m.byCode[s.Code]; !exists {
+		key := s.InviteKey()
+		if m.byCode[s.Code] == nil && m.byInvite[key] == nil {
 			m.byID[s.ID] = s
 			m.byCode[s.Code] = s
+			m.byInvite[key] = s
 			m.mu.Unlock()
 			return s
 		}
 		m.mu.Unlock()
 	}
+}
+
+func (m *Manager) ByInviteKey(key string) (*Session, error) {
+	m.mu.RLock()
+	defer m.mu.RUnlock()
+	s := m.byInvite[strings.ToLower(key)]
+	if s == nil || s.Expired(m.now()) {
+		return nil, errors.New("unknown or expired invite")
+	}
+	return s, nil
 }
 
 func (m *Manager) ByID(id string) (*Session, error) {
@@ -165,6 +189,7 @@ func (m *Manager) Sweep() []string {
 			expired = append(expired, s)
 			delete(m.byID, id)
 			delete(m.byCode, s.Code)
+			delete(m.byInvite, s.InviteKey())
 		}
 	}
 	hook := m.onExpire
@@ -199,6 +224,7 @@ func (m *Manager) Restore(items []Session) error {
 	defer m.mu.Unlock()
 	byID := make(map[string]*Session, len(items))
 	byCode := make(map[string]*Session, len(items))
+	byInvite := make(map[string]*Session, len(items))
 	for i := range items {
 		s := items[i]
 		if s.ID == "" || s.Code == "" || s.HostToken == "" || s.ParticipantToken == "" {
@@ -211,10 +237,16 @@ func (m *Manager) Restore(items []Session) error {
 			return errors.New("duplicate restored session code")
 		}
 		copy := s
+		key := s.InviteKey()
+		if byInvite[key] != nil {
+			return errors.New("duplicate restored invite key")
+		}
 		byID[copy.ID] = &copy
 		byCode[copy.Code] = &copy
+		byInvite[key] = &copy
 	}
 	m.byID = byID
 	m.byCode = byCode
+	m.byInvite = byInvite
 	return nil
 }

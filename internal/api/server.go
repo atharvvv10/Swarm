@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"net/url"
 	"os"
 	"path/filepath"
 	"strconv"
@@ -51,6 +52,7 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("/api/jobs/", s.jobRoutes)
 	mux.HandleFunc("/api/events", s.eventRoutes)
 	mux.Handle("/ws", s.cfg.Coordinator.Handler())
+	mux.HandleFunc("GET /j/{key}", s.followInvite)
 	mux.HandleFunc("/", s.static)
 	return withSecurityHeaders(withOperatorAuth(mux, s.cfg.AuthToken), s.cfg.TLS)
 }
@@ -175,17 +177,30 @@ func (s *Server) createSession(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	sess := s.cfg.Coordinator.CreateSession(body.Label)
-	invite := ""
-	if s.cfg.LANURL != "" {
-		invite = fmt.Sprintf("%s/join?code=%s&token=%s", s.cfg.LANURL, sess.Code, sess.ParticipantToken)
-	} else {
-		invite = fmt.Sprintf("%s/join?code=%s&token=%s", inviteBase(s.cfg.Addr, s.cfg.TLS), sess.Code, sess.ParticipantToken)
+	base := s.cfg.LANURL
+	if base == "" {
+		base = inviteBase(s.cfg.Addr, s.cfg.TLS)
 	}
 	writeJSON(w, http.StatusCreated, map[string]any{
 		"id": sess.ID, "code": sess.Code, "label": sess.Label,
 		"hostToken": sess.HostToken, "participantToken": sess.ParticipantToken,
-		"inviteURL": invite, "createdAt": sess.CreatedAt, "expiresAt": sess.ExpiresAt,
+		"inviteURL": base + participantPath(sess), "shortInviteURL": base + "/j/" + sess.InviteKey(),
+		"createdAt": sess.CreatedAt, "expiresAt": sess.ExpiresAt,
 	})
+}
+
+func participantPath(sess *session.Session) string {
+	return "/join?" + url.Values{"code": {sess.Code}, "token": {sess.ParticipantToken}}.Encode()
+}
+
+func (s *Server) followInvite(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Cache-Control", "no-store")
+	sess, err := s.cfg.Coordinator.SessionByInviteKey(r.PathValue("key"))
+	if err != nil {
+		http.Error(w, "This invite is invalid or expired. Ask the host for a new link.", http.StatusNotFound)
+		return
+	}
+	http.Redirect(w, r, participantPath(sess), http.StatusFound)
 }
 
 func decodeBody(r *http.Request, dst any) error {

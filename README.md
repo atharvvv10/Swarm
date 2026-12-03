@@ -16,9 +16,9 @@ In this capture, Worker A disconnects mid-render. Worker B finishes the two reas
 2. Click **Run demo** and watch the tile grid fill in.
 3. Close one worker window mid-render and watch the remaining browser finish the job.
 
-On trusted Wi-Fi, start Swarm with `-lan` and use **Show phone QR code** to join from a phone. [Full demo walkthrough](docs/demos.md#quick-recovery-demo)
+On trusted Wi-Fi, start Swarm with `-lan` and use **Copy invite** for the short link or **Show phone QR code** to join from a phone. [Full demo walkthrough](docs/demos.md#quick-recovery-demo)
 
-In an initial laptop-and-phone test, two large renders finished in 1.87 s and 2.07 s with both devices contributing. In the repeat series, phone reconnects erased the speed gain and the laptop still finished every render. The recorded runs reported zero sampled verification mismatches. [Benchmark results and raw data](docs/benchmarks.md#laptop-and-phone-over-wi-fi)
+An early laptop-and-phone test exposed repeated Wi-Fi reconnects. After Swarm stopped sending dashboard history to worker browsers, both devices contributed to 10 consecutive large renders with zero reconnects and zero sampled verification mismatches. [Benchmark results and raw data](docs/benchmarks.md#physical-phone-retest)
 
 ## Dashboard
 
@@ -31,6 +31,8 @@ The current build includes three workloads:
 - **Mandelbrot** — escape-time rendering partitioned into independently verifiable RGBA tiles.
 - **Monte Carlo** — seeded π estimation partitioned into independent sample counts.
 - **Batch image filters** — generated or host-uploaded source images filtered in overlapping, halo-aware tiles and reassembled into RGBA output. Uploads are PNG/JPEG, decoded and canonicalised by the coordinator; workers receive only their tile plus a one-pixel halo.
+
+With two devices ready, open **Benchmarks** and click **Run comparison**. Swarm runs the same fractal once on one device and once across devices, then shows both times and each device’s tile count.
 
 ## Quick start
 

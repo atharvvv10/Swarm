@@ -24,7 +24,7 @@ Message types: `HELLO`, `JOIN_ACCEPTED`, `JOIN_REJECTED`, `WORKER_REGISTER`, `CA
 
 1. Client sends `HELLO` with `role: "host"`, `sessionId`, `token`, `client`.
 2. Server authenticates the host token and replies `JOIN_ACCEPTED` with `sessionId` and `role`.
-3. Host receives `SESSION_STATE` and `CLUSTER_EVENT` broadcasts. It sends `PING` every 10 seconds as a keepalive.
+3. Host receives `SESSION_STATE` and `CLUSTER_EVENT` broadcasts. It sends `PING` every 10 seconds as a keepalive. These dashboard broadcasts go only to host sockets. Participants receive their own job and connection messages.
 
 ### Participant
 

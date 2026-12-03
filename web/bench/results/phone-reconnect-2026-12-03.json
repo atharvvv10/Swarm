@@ -1,0 +1,110 @@
+{
+  "generatedAt": "2026-12-03T05:30:37.893Z",
+  "environment": "Laptop running the coordinator, host dashboard and one Chromium worker; physical phone on Wi-Fi",
+  "config": {
+    "width": 1024,
+    "height": 768,
+    "tileSize": 128,
+    "maxIter": 2500,
+    "zoom": 1,
+    "centerX": -0.6,
+    "centerY": 0,
+    "palette": "magma"
+  },
+  "scheduler": "roundrobin",
+  "verification": "sampled",
+  "phoneReconnects": 0,
+  "finalPhoneStatus": "READY",
+  "rows": [
+    {
+      "run": 1,
+      "wallClockMs": 1349.67,
+      "tasks": 48,
+      "recoveries": 0,
+      "sampledMismatches": 0,
+      "laptopTasks": 28,
+      "phoneTasks": 20
+    },
+    {
+      "run": 2,
+      "wallClockMs": 1670.438,
+      "tasks": 48,
+      "recoveries": 0,
+      "sampledMismatches": 0,
+      "laptopTasks": 22,
+      "phoneTasks": 26
+    },
+    {
+      "run": 3,
+      "wallClockMs": 1938.829,
+      "tasks": 48,
+      "recoveries": 0,
+      "sampledMismatches": 0,
+      "laptopTasks": 24,
+      "phoneTasks": 24
+    },
+    {
+      "run": 4,
+      "wallClockMs": 1822.714,
+      "tasks": 48,
+      "recoveries": 0,
+      "sampledMismatches": 0,
+      "laptopTasks": 24,
+      "phoneTasks": 24
+    },
+    {
+      "run": 5,
+      "wallClockMs": 1820.724,
+      "tasks": 48,
+      "recoveries": 0,
+      "sampledMismatches": 0,
+      "laptopTasks": 24,
+      "phoneTasks": 24
+    },
+    {
+      "run": 6,
+      "wallClockMs": 1962.985,
+      "tasks": 48,
+      "recoveries": 0,
+      "sampledMismatches": 0,
+      "laptopTasks": 24,
+      "phoneTasks": 24
+    },
+    {
+      "run": 7,
+      "wallClockMs": 1968.297,
+      "tasks": 48,
+      "recoveries": 0,
+      "sampledMismatches": 0,
+      "laptopTasks": 24,
+      "phoneTasks": 24
+    },
+    {
+      "run": 8,
+      "wallClockMs": 1941.684,
+      "tasks": 48,
+      "recoveries": 0,
+      "sampledMismatches": 0,
+      "laptopTasks": 24,
+      "phoneTasks": 24
+    },
+    {
+      "run": 9,
+      "wallClockMs": 1855.029,
+      "tasks": 48,
+      "recoveries": 0,
+      "sampledMismatches": 0,
+      "laptopTasks": 24,
+      "phoneTasks": 24
+    },
+    {
+      "run": 10,
+      "wallClockMs": 1997.511,
+      "tasks": 48,
+      "recoveries": 0,
+      "sampledMismatches": 0,
+      "laptopTasks": 25,
+      "phoneTasks": 23
+    }
+  ]
+}

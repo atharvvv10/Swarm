@@ -1,0 +1,315 @@
+{
+  "environment": "two Chromium workers and one host on one Windows computer",
+  "verification": "sampled",
+  "scheduler": "roundrobin",
+  "config": {
+    "width": 1024,
+    "height": 768,
+    "tileSize": 128,
+    "maxIter": 1800,
+    "zoom": 1,
+    "centerX": -0.6,
+    "centerY": 0,
+    "palette": "magma"
+  },
+  "results": [
+    {
+      "phase": "before",
+      "workers": [
+        {
+          "label": "Worker A",
+          "sockets": 1,
+          "types": {
+            "JOIN_ACCEPTED": {
+              "frames": 2,
+              "bytes": 524,
+              "largest": 280
+            },
+            "SESSION_STATE": {
+              "frames": 26,
+              "bytes": 421773185,
+              "largest": 42120691
+            },
+            "CLUSTER_EVENT": {
+              "frames": 1478,
+              "bytes": 586951,
+              "largest": 461
+            },
+            "TASK_ASSIGN": {
+              "frames": 241,
+              "bytes": 114768,
+              "largest": 477
+            },
+            "TASK_ACK": {
+              "frames": 241,
+              "bytes": 49646,
+              "largest": 206
+            },
+            "PONG": {
+              "frames": 10,
+              "bytes": 1600,
+              "largest": 160
+            }
+          }
+        },
+        {
+          "label": "Worker B",
+          "sockets": 1,
+          "types": {
+            "JOIN_ACCEPTED": {
+              "frames": 2,
+              "bytes": 524,
+              "largest": 280
+            },
+            "SESSION_STATE": {
+              "frames": 22,
+              "bytes": 379645629,
+              "largest": 37922305
+            },
+            "CLUSTER_EVENT": {
+              "frames": 1474,
+              "bytes": 585543,
+              "largest": 461
+            },
+            "TASK_ASSIGN": {
+              "frames": 239,
+              "bytes": 113812,
+              "largest": 477
+            },
+            "TASK_ACK": {
+              "frames": 239,
+              "bytes": 49234,
+              "largest": 206
+            },
+            "PONG": {
+              "frames": 9,
+              "bytes": 1440,
+              "largest": 160
+            }
+          }
+        }
+      ],
+      "jobs": [
+        {
+          "run": 1,
+          "state": "COMPLETED",
+          "wallMs": 1028.421,
+          "mismatches": 0,
+          "recoveries": 0,
+          "contributors": 2
+        },
+        {
+          "run": 2,
+          "state": "COMPLETED",
+          "wallMs": 1892.928,
+          "mismatches": 0,
+          "recoveries": 0,
+          "contributors": 2
+        },
+        {
+          "run": 3,
+          "state": "COMPLETED",
+          "wallMs": 1989.155,
+          "mismatches": 0,
+          "recoveries": 0,
+          "contributors": 2
+        },
+        {
+          "run": 4,
+          "state": "COMPLETED",
+          "wallMs": 1890.191,
+          "mismatches": 0,
+          "recoveries": 0,
+          "contributors": 2
+        },
+        {
+          "run": 5,
+          "state": "COMPLETED",
+          "wallMs": 1903.089,
+          "mismatches": 0,
+          "recoveries": 0,
+          "contributors": 2
+        },
+        {
+          "run": 6,
+          "state": "COMPLETED",
+          "wallMs": 1903.912,
+          "mismatches": 0,
+          "recoveries": 0,
+          "contributors": 2
+        },
+        {
+          "run": 7,
+          "state": "COMPLETED",
+          "wallMs": 1891.781,
+          "mismatches": 0,
+          "recoveries": 0,
+          "contributors": 2
+        },
+        {
+          "run": 8,
+          "state": "COMPLETED",
+          "wallMs": 1914.751,
+          "mismatches": 0,
+          "recoveries": 0,
+          "contributors": 2
+        },
+        {
+          "run": 9,
+          "state": "COMPLETED",
+          "wallMs": 1864.085,
+          "mismatches": 0,
+          "recoveries": 0,
+          "contributors": 2
+        },
+        {
+          "run": 10,
+          "state": "COMPLETED",
+          "wallMs": 2118.935,
+          "mismatches": 0,
+          "recoveries": 0,
+          "contributors": 2
+        }
+      ]
+    },
+    {
+      "phase": "after",
+      "workers": [
+        {
+          "label": "Worker A",
+          "sockets": 1,
+          "types": {
+            "JOIN_ACCEPTED": {
+              "frames": 2,
+              "bytes": 524,
+              "largest": 280
+            },
+            "TASK_ASSIGN": {
+              "frames": 240,
+              "bytes": 114206,
+              "largest": 477
+            },
+            "TASK_ACK": {
+              "frames": 240,
+              "bytes": 49440,
+              "largest": 206
+            },
+            "PONG": {
+              "frames": 10,
+              "bytes": 1600,
+              "largest": 160
+            }
+          }
+        },
+        {
+          "label": "Worker B",
+          "sockets": 1,
+          "types": {
+            "JOIN_ACCEPTED": {
+              "frames": 2,
+              "bytes": 524,
+              "largest": 280
+            },
+            "TASK_ASSIGN": {
+              "frames": 240,
+              "bytes": 114374,
+              "largest": 477
+            },
+            "TASK_ACK": {
+              "frames": 240,
+              "bytes": 49440,
+              "largest": 206
+            },
+            "PONG": {
+              "frames": 9,
+              "bytes": 1440,
+              "largest": 160
+            }
+          }
+        }
+      ],
+      "jobs": [
+        {
+          "run": 1,
+          "state": "COMPLETED",
+          "wallMs": 1047.124,
+          "mismatches": 0,
+          "recoveries": 0,
+          "contributors": 2
+        },
+        {
+          "run": 2,
+          "state": "COMPLETED",
+          "wallMs": 1910.888,
+          "mismatches": 0,
+          "recoveries": 0,
+          "contributors": 2
+        },
+        {
+          "run": 3,
+          "state": "COMPLETED",
+          "wallMs": 1880.399,
+          "mismatches": 0,
+          "recoveries": 0,
+          "contributors": 2
+        },
+        {
+          "run": 4,
+          "state": "COMPLETED",
+          "wallMs": 1913.29,
+          "mismatches": 0,
+          "recoveries": 0,
+          "contributors": 2
+        },
+        {
+          "run": 5,
+          "state": "COMPLETED",
+          "wallMs": 1976.162,
+          "mismatches": 0,
+          "recoveries": 0,
+          "contributors": 2
+        },
+        {
+          "run": 6,
+          "state": "COMPLETED",
+          "wallMs": 1891.44,
+          "mismatches": 0,
+          "recoveries": 0,
+          "contributors": 2
+        },
+        {
+          "run": 7,
+          "state": "COMPLETED",
+          "wallMs": 1965.776,
+          "mismatches": 0,
+          "recoveries": 0,
+          "contributors": 2
+        },
+        {
+          "run": 8,
+          "state": "COMPLETED",
+          "wallMs": 1926.923,
+          "mismatches": 0,
+          "recoveries": 0,
+          "contributors": 2
+        },
+        {
+          "run": 9,
+          "state": "COMPLETED",
+          "wallMs": 1914.482,
+          "mismatches": 0,
+          "recoveries": 0,
+          "contributors": 2
+        },
+        {
+          "run": 10,
+          "state": "COMPLETED",
+          "wallMs": 1913.756,
+          "mismatches": 0,
+          "recoveries": 0,
+          "contributors": 2
+        }
+      ]
+    }
+  ]
+}
